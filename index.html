@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15385c">
+  <meta name="description" content="BacDirect, une plateforme fictive qui imagine une orientation post-bac sans classement ni liste d'attente.">
+  <title>BacDirect — Ton avenir, ton choix</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="BacDirect, accueil">
+      <span class="brand-mark">B</span><span>BacDirect</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <button class="nav-link active" data-page="home">Accueil</button>
+      <button class="nav-link" data-page="catalog">Formations</button>
+      <button class="nav-link" data-page="dashboard">Mon espace</button>
+      <button class="nav-link" data-page="about">Notre système</button>
+    </nav>
+    <button class="install-btn" id="installBtn" hidden>Installer l'application</button>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span> LE PROJET D'ORIENTATION QUI CHANGE LES RÈGLES</span>
+          <h1>Ton avenir.<br><em>Ton choix.</em></h1>
+          <p class="hero-text">Une formation pour chaque bachelier. Imagine un système où chacun peut choisir son parcours sans classement ni liste d'attente.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="catalog">Explorer les formations <span>→</span></button>
+            <button class="btn btn-ghost" data-go="about">Découvrir le projet</button>
+          </div>
+          <p class="demo-note">Prototype fictif réalisé pour un débat scolaire.</p>
+        </div>
+        <div class="hero-visual" aria-label="Illustration de diplômés">
+          <div class="visual-card card-one"><span class="visual-icon">✦</span><strong>Ton projet</strong><small>Au centre des choix</small></div>
+          <div class="visual-orbit"><div class="orbit-core">BD</div><span class="orbit-dot dot-a">✓</span><span class="orbit-dot dot-b">✦</span><span class="orbit-dot dot-c">↗</span></div>
+          <div class="visual-card card-two"><span class="check-round">✓</span><strong>Choix confirmé</strong><small>Sans liste d'attente</small></div>
+        </div>
+      </div>
+      <section class="stats">
+        <article><strong>1</strong><span>objectif : l'accès pour tous</span></article>
+        <article><strong>0</strong><span>classement dans le modèle</span></article>
+        <article><strong>100%</strong><span>des choix au cœur du projet</span></article>
+      </section>
+      <section class="section-block">
+        <div class="section-heading"><div><span class="eyebrow">SIMPLE ET DIRECT</span><h2>Comment ça marche ?</h2></div><p>Un parcours en quatre étapes pour imaginer une orientation plus accessible.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">◎</div><h3>Crée ton profil</h3><p>Renseigne ton prénom et ton type de baccalauréat.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">⌕</div><h3>Explore les formations</h3><p>Découvre les cursus, les villes et les établissements.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Fais ton choix</h3><p>Dans notre modèle, ton choix est confirmé sans classement.</p></article>
+          <article class="step-card"><span class="step-number">04</span><div class="step-icon">↗</div><h3>Prépare ta rentrée</h3><p>Retrouve tes choix dans ton espace étudiant.</p></article>
+        </div>
+      </section>
+      <section class="banner">
+        <div><span class="eyebrow light">BACDIRECT · LE PROJET</span><h2>Et si le système s'adaptait aux étudiants ?</h2><p>Notre proposition : développer les capacités d'accueil, les moyens pédagogiques et l'accompagnement.</p></div>
+        <button class="btn btn-light" data-go="about">Voir notre vision →</button>
+      </section>
+    </section>
+
+    <section class="page" id="page-catalog">
+      <div class="page-heading"><span class="eyebrow">TROUVE TON PARCOURS</span><h1>Catalogue des formations</h1><p>Explore les possibilités et choisis le cursus qui t'intéresse.</p></div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher une formation, une ville..." aria-label="Rechercher une formation"></label>
+        <select id="domainFilter" aria-label="Filtrer par domaine"><option value="Toutes">Tous les domaines</option></select>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="formation-grid" id="formationGrid"></div>
+    </section>
+
+    <section class="page" id="page-dashboard">
+      <div class="page-heading"><span class="eyebrow">TON ESPACE PERSONNEL</span><h1>Mon espace étudiant</h1><p>Retrouve ton profil et les formations que tu as choisies.</p></div>
+      <div class="dashboard-grid">
+        <form class="profile-card" id="profileForm">
+          <div class="card-title"><span class="profile-avatar">É</span><div><h2>Mon profil</h2><p>Informations de démonstration</p></div></div>
+          <label>Prénom et nom<input id="studentName" value="Alex Martin" maxlength="60"></label>
+          <label>Type de baccalauréat<select id="bacType"><option>Baccalauréat général</option><option>Baccalauréat technologique</option><option>Baccalauréat professionnel</option></select></label>
+          <label>Ville souhaitée<input id="studentCity" value="Nantes" maxlength="60"></label>
+          <button class="btn btn-primary" type="submit">Enregistrer mon profil</button>
+          <p class="form-feedback" id="profileFeedback" role="status"></p>
+        </form>
+        <div class="choices-card">
+          <div class="card-title"><div><h2>Mes choix confirmés</h2><p>Les formations sélectionnées dans cette simulation</p></div><span class="choice-count" id="choiceCount">0</span></div>
+          <div id="chosenList" class="chosen-list"></div>
+          <button class="btn btn-outline" data-go="catalog">+ Ajouter une formation</button>
+        </div>
+      </div>
+      <p class="privacy-note">Les données de démonstration sont enregistrées uniquement dans le navigateur de cet appareil. Ce prototype ne transmet aucune candidature à un établissement.</p>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="page-heading"><span class="eyebrow">NOTRE PROPOSITION</span><h1>Un autre modèle est-il possible ?</h1><p>BacDirect est une plateforme fictive imaginée pour défendre une idée lors d'un débat.</p></div>
+      <div class="vision-grid">
+        <article class="vision-card"><span class="vision-icon">01</span><h2>Moins de sélection</h2><p>Dans le modèle défendu, l'accès à une formation ne dépend pas d'un classement comparant les dossiers des candidats.</p></article>
+        <article class="vision-card"><span class="vision-icon">02</span><h2>Plus de capacités</h2><p>Les établissements auraient besoin de moyens supplémentaires : salles, équipements, enseignants et personnels d'accompagnement.</p></article>
+        <article class="vision-card"><span class="vision-icon">03</span><h2>Un accompagnement renforcé</h2><p>Des dispositifs de soutien et de remise à niveau pourraient aider les étudiants à réussir dans leur formation.</p></article>
+      </div>
+      <div class="important-box"><strong>Une limite à discuter pendant le débat</strong><p>Supprimer les listes d'attente ne crée pas automatiquement des places. Certaines formations disposent de capacités matérielles limitées ou de contraintes particulières. Notre proposition suppose donc des investissements, une planification et des adaptations importantes. Les filières réglementées, comme certaines formations de santé, nécessiteraient aussi un traitement spécifique.</p></div>
+      <div class="debate-quote">« Ce n'est pas à l'étudiant de subir le manque de places : c'est au système de réfléchir à la manière d'accueillir davantage de bacheliers. »</div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#" data-page="home"><span class="brand-mark">B</span><span>BacDirect</span></a><span>Prototype fictif · Projet de débat scolaire</span><span>© 2026 BacDirect</span></footer>
+
+  <dialog id="formationDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Fermer">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
